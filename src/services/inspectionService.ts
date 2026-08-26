@@ -143,17 +143,36 @@ export async function getProductAnalysis(
   };
 }
 
-export async function getComplianceResult(inspectionId: string = "insp-1024"): Promise<ComplianceResult> {
+export async function getComplianceResult(
+  inspectionId: string = "insp-1024",
+  category?: string
+): Promise<ComplianceResult> {
   await delay(200);
+
+  let productName = "AlphaMed Syringe 5ml";
+  let ruleSet = "Medical Devices Rules 2017 & LMPC 2011";
+
+  const cat = (category || "").toLowerCase();
+  if (cat.includes("food")) {
+    productName = "NutriCrunch Oat Biscuits 200g";
+    ruleSet = "LMPC Rules 2011 (Packaged Food)";
+  } else if (cat.includes("cosmetic")) {
+    productName = "GlowEssence Hydrating Serum 30ml";
+    ruleSet = "Cosmetics Rules 2020 & LMPC 2011";
+  } else if (cat.includes("electronic")) {
+    productName = "SmartCharge USB-C Adapter 20W";
+    ruleSet = "LMPC Rules 2011 & CRO (Electronics)";
+  }
+
   return {
     inspectionId,
-    productName: "AlphaMed Syringe 5ml",
+    productName,
     matchScore: 82,
     overallStatus: "NON-COMPLIANT",
     mandatoryCountFound: 5,
     mandatoryCountTotal: 7,
     violationsCount: 1,
-    ruleSet: "LMPC Rules 2011",
+    ruleSet,
     declarations: [
       { icon: "label", name: "Product Name", status: "Pass" },
       { icon: "factory", name: "Manufacturer Address", status: "Pass" },

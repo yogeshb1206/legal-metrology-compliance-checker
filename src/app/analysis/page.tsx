@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import SideNavBar from "@/components/SideNavBar";
 import TopNavBar from "@/components/TopNavBar";
-import { getProductAnalysis, getCurrentScanSession } from "@/services";
+import {
+  getProductAnalysis,
+  getComplianceResult,
+  getCurrentScanSession,
+} from "@/services";
 import { ProductAnalysis, CurrentScanSession } from "@/types";
 
 export default function AnalysisPage() {
@@ -14,6 +18,7 @@ export default function AnalysisPage() {
   const [session, setSession] = useState<CurrentScanSession | null>(null);
   const [hasSession, setHasSession] = useState<boolean | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isCheckingCompliance, setIsCheckingCompliance] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -50,6 +55,33 @@ export default function AnalysisPage() {
       isMounted = false;
     };
   }, []);
+
+  const handleRunComplianceCheck = async () => {
+    if (!session || !analysisData) {
+      setErrorMsg("Missing inspection analysis data. Please start a new scan.");
+      return;
+    }
+
+    setIsCheckingCompliance(true);
+    setErrorMsg(null);
+
+    try {
+      const result = await getComplianceResult(
+        session.inspectionId,
+        session.category
+      );
+      if (result) {
+        router.push("/result");
+      } else {
+        setErrorMsg("Failed to run compliance check. Please try again.");
+      }
+    } catch (err) {
+      console.error("Compliance check error:", err);
+      setErrorMsg("An error occurred while evaluating compliance rules.");
+    } finally {
+      setIsCheckingCompliance(false);
+    }
+  };
 
   if (hasSession === false) {
     return (
@@ -206,10 +238,23 @@ export default function AnalysisPage() {
                   <div className="p-stack_md border-t border-outline-variant bg-white flex justify-end">
                     <button
                       type="button"
-                      onClick={() => router.push("/result")}
-                      className="bg-primary-container text-on-primary text-sm font-medium py-2.5 px-6 rounded-lg hover:bg-primary shadow-sm flex items-center gap-2 cursor-pointer"
+                      onClick={handleRunComplianceCheck}
+                      disabled={isCheckingCompliance}
+                      className="bg-primary-container text-on-primary text-sm font-medium py-2.5 px-6 rounded-lg hover:bg-primary shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      VIEW COMPLIANCE RESULT <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      {isCheckingCompliance ? (
+                        <>
+                          <span className="inline-block w-4 h-4 border-2 border-on-primary border-t-transparent rounded-full animate-spin" />
+                          <span>CHECKING COMPLIANCE...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>VIEW COMPLIANCE RESULT</span>
+                          <span className="material-symbols-outlined text-[18px]">
+                            arrow_forward
+                          </span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>
@@ -221,4 +266,5 @@ export default function AnalysisPage() {
     </div>
   );
 }
+
 
