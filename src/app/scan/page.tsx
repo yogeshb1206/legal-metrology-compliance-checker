@@ -4,11 +4,22 @@ import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import SideNavBar from "@/components/SideNavBar";
 import TopNavBar from "@/components/TopNavBar";
-import { scanProduct } from "@/services";
+import {
+  scanProduct,
+  saveCurrentScanSession,
+  fileToDataUrl,
+} from "@/services";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB limit in bytes
 const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
+
+const CATEGORY_LABELS: Record<string, string> = {
+  food: "Packaged Food",
+  cosmetics: "Cosmetics",
+  electronics: "Electronics",
+  medical: "Medical Devices",
+};
 
 export default function ScanProductPage() {
   const router = useRouter();
@@ -215,6 +226,23 @@ export default function ScanProductPage() {
       });
 
       if (response && response.success) {
+        let persistentPreviewUrl: string | null = previewUrl;
+        try {
+          persistentPreviewUrl = await fileToDataUrl(selectedFile);
+        } catch (e) {
+          console.warn("Falling back to object URL for scan session preview:", e);
+        }
+
+        saveCurrentScanSession({
+          inspectionId: response.inspectionId || "insp-1024",
+          category: selectedCategory,
+          categoryLabel: CATEGORY_LABELS[selectedCategory] || selectedCategory,
+          fileName: selectedFile.name,
+          fileSize: selectedFile.size,
+          previewUrl: persistentPreviewUrl,
+          timestamp: Date.now(),
+        });
+
         router.push("/processing");
       } else {
         setErrorMessage(

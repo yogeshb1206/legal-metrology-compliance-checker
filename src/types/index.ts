@@ -77,6 +77,16 @@ export interface ScanResponse {
   message: string;
 }
 
+export interface CurrentScanSession {
+  inspectionId: string;
+  category: string;
+  categoryLabel?: string;
+  fileName: string;
+  fileSize: number;
+  previewUrl?: string | null;
+  timestamp: number;
+}
+
 export interface ProcessingStatusStep {
   label: string;
   isCompleted: boolean;
