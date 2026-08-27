@@ -260,53 +260,55 @@ export default function ScanProductPage() {
   };
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-full w-full bg-background font-sans">
       <SideNavBar active="scan" />
       <div className="flex-1 ml-[240px] flex flex-col">
         <TopNavBar title="New Inspection" />
-        <main className="mt-[64px] p-margin_desktop overflow-y-auto h-[calc(100vh-64px)]">
+        <main className="mt-[64px] p-6 lg:p-8 overflow-y-auto h-[calc(100vh-64px)]">
           <div className="max-w-[900px] mx-auto w-full flex flex-col min-h-full">
-            <div className="mb-8">
+            <div className="mb-6">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold text-primary">Step 1 of 2</span>
-                <span className="text-xs text-on-surface-variant">
-                  Step 2: Analysis & Report
+                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                  Step 1 of 2: Package Scan
+                </span>
+                <span className="text-xs font-medium text-on-surface-variant">
+                  Step 2: Legal Analysis & Report
                 </span>
               </div>
-              <div className="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden">
-                <div className="bg-primary h-1.5 rounded-full w-1/2 transition-all duration-500" />
+              <div className="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+                <div className="bg-primary h-2 rounded-full w-1/2 transition-all duration-500" />
               </div>
-              <h3 className="text-xl font-semibold text-on-surface mt-4">
-                Upload Product Image
-              </h3>
+              <h2 className="text-2xl font-bold text-on-surface mt-4 tracking-tight">
+                Upload Product Packaging Image
+              </h2>
               <p className="text-sm text-on-surface-variant mt-1">
-                Provide clear, high-resolution imagery of the product packaging for compliance analysis.
+                Provide clear, high-resolution imagery of the front or back package declarations for Legal Metrology verification.
               </p>
             </div>
 
             {errorMessage && (
-              <div className="mb-6 p-4 rounded-xl bg-error-container text-on-error-container border border-error/20 flex items-start gap-3 text-sm">
-                <span className="material-symbols-outlined text-[20px] text-error mt-0.5">
+              <div className="mb-6 p-4 rounded-2xl bg-error-container/80 text-on-error-container border border-error/30 flex items-start gap-3 text-sm shadow-xs animate-in fade-in duration-200">
+                <span className="material-symbols-outlined text-[22px] text-error shrink-0 mt-0.5">
                   error
                 </span>
                 <div className="flex-1">
-                  <p className="font-semibold">Notice</p>
-                  <p className="mt-0.5 text-xs opacity-90">{errorMessage}</p>
+                  <p className="font-semibold text-error leading-snug">Notice</p>
+                  <p className="mt-0.5 text-xs text-on-error-container/90">{errorMessage}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setErrorMessage(null)}
-                  className="text-xs font-semibold hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-error hover:underline cursor-pointer px-2 py-1"
                 >
                   Dismiss
                 </button>
               </div>
             )}
 
-            <div className="mb-8">
+            <div className="mb-6">
               {isCameraActive ? (
-                <div className="relative flex flex-col items-center justify-center p-6 border-2 border-primary bg-surface rounded-xl shadow-sm min-h-[340px]">
-                  <div className="relative w-full max-w-[640px] h-[300px] md:h-[360px] rounded-lg overflow-hidden bg-black flex items-center justify-center border border-outline-variant">
+                <div className="relative flex flex-col items-center justify-center p-6 border-2 border-primary bg-surface rounded-2xl shadow-sm min-h-[340px]">
+                  <div className="relative w-full max-w-[640px] h-[300px] md:h-[360px] rounded-xl overflow-hidden bg-black flex items-center justify-center border border-outline-variant shadow-inner">
                     <video
                       ref={videoRef}
                       autoPlay
@@ -314,7 +316,7 @@ export default function ScanProductPage() {
                       muted
                       className="w-full h-full object-contain"
                     />
-                    <div className="absolute top-3 left-3 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-primary flex items-center gap-2 border border-outline-variant">
+                    <div className="absolute top-3 left-3 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold text-primary flex items-center gap-2 border border-outline-variant shadow-xs">
                       <span className="w-2.5 h-2.5 rounded-full bg-error animate-pulse" />
                       <span>Live Camera Viewfinder</span>
                     </div>
@@ -323,7 +325,7 @@ export default function ScanProductPage() {
                     <button
                       type="button"
                       onClick={handleCapturePhoto}
-                      className="flex items-center gap-2 py-3 px-6 bg-primary text-on-primary text-sm font-semibold rounded-lg shadow-sm hover:opacity-90 transition-all cursor-pointer"
+                      className="flex items-center gap-2 py-3 px-6 bg-primary text-on-primary text-sm font-semibold rounded-xl shadow-sm hover:bg-primary-container transition-all cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-[20px]">
                         photo_camera
@@ -333,43 +335,43 @@ export default function ScanProductPage() {
                     <button
                       type="button"
                       onClick={handleCloseCamera}
-                      className="py-3 px-5 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-sm font-semibold rounded-lg transition-colors border border-outline-variant cursor-pointer"
+                      className="py-3 px-5 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-sm font-semibold rounded-xl transition-colors border border-outline-variant cursor-pointer"
                     >
                       Cancel
                     </button>
                   </div>
                 </div>
               ) : previewUrl && selectedFile ? (
-                <div className="relative flex flex-col md:flex-row items-center gap-6 p-6 border-2 border-primary/40 bg-surface rounded-xl shadow-sm min-h-[280px]">
-                  <div className="relative w-full md:w-1/2 h-56 rounded-lg overflow-hidden bg-surface-container-high border border-outline-variant flex items-center justify-center">
+                <div className="relative flex flex-col md:flex-row items-center gap-6 p-6 border-2 border-primary/40 bg-surface rounded-2xl shadow-sm min-h-[280px]">
+                  <div className="relative w-full md:w-1/2 h-56 rounded-xl overflow-hidden bg-surface-container-high border border-outline-variant flex items-center justify-center shadow-inner">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={previewUrl}
                       alt="Selected product preview"
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-contain p-2"
                     />
                   </div>
                   <div className="flex-1 flex flex-col justify-between h-full w-full">
                     <div>
-                      <div className="flex items-center gap-2 text-primary font-semibold mb-1">
-                        <span className="material-symbols-outlined text-[20px]">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200 mb-3">
+                        <span className="material-symbols-outlined text-[16px] fill">
                           check_circle
                         </span>
-                        <span className="text-sm">Image Selected</span>
+                        <span>Image Loaded & Verified</span>
                       </div>
                       <h4
-                        className="text-base font-semibold text-on-surface truncate max-w-[280px]"
+                        className="text-base font-bold text-on-surface truncate max-w-[280px]"
                         title={selectedFile.name}
                       >
                         {selectedFile.name}
                       </h4>
-                      <p className="text-xs text-on-surface-variant mt-1">
-                        {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
+                      <p className="text-xs text-on-surface-variant mt-1 font-medium">
+                        Size: {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB &bull; Ready for scan
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 mt-6">
-                      <label className="flex-1 text-center py-2.5 px-3 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-semibold rounded-lg cursor-pointer transition-colors border border-outline-variant">
+                    <div className="flex flex-wrap items-center gap-2.5 mt-6">
+                      <label className="flex-1 text-center py-2.5 px-3 bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-semibold rounded-xl cursor-pointer transition-colors border border-outline-variant">
                         Change File
                         <input
                           type="file"
@@ -381,7 +383,7 @@ export default function ScanProductPage() {
                       <button
                         type="button"
                         onClick={handleStartCamera}
-                        className="flex-1 py-2.5 px-3 bg-secondary-container hover:bg-secondary-container/80 text-on-secondary-container text-xs font-semibold rounded-lg transition-colors border border-outline-variant flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 py-2.5 px-3 bg-secondary-container hover:bg-secondary-container/80 text-on-secondary-container text-xs font-semibold rounded-xl transition-colors border border-outline-variant flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[16px]">
                           photo_camera
@@ -391,7 +393,7 @@ export default function ScanProductPage() {
                       <button
                         type="button"
                         onClick={handleRemoveImage}
-                        className="py-2.5 px-3 bg-error-container/20 hover:bg-error-container text-on-error-container text-xs font-semibold rounded-lg transition-colors border border-error/20 cursor-pointer"
+                        className="py-2.5 px-3 bg-red-50 hover:bg-red-100 text-error text-xs font-semibold rounded-xl transition-colors border border-red-200 cursor-pointer"
                       >
                         Remove
                       </button>
@@ -399,7 +401,7 @@ export default function ScanProductPage() {
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={(e) => {
@@ -407,7 +409,7 @@ export default function ScanProductPage() {
                       const file = e.dataTransfer.files?.[0];
                       handleFileSelect(file);
                     }}
-                    className="group relative flex flex-col items-center justify-center p-8 border-2 border-dashed border-outline-variant hover:border-primary bg-surface hover:bg-surface-container-low rounded-xl transition-all cursor-pointer text-center min-h-[280px]"
+                    className="group relative flex flex-col items-center justify-center p-8 border-2 border-dashed border-outline-variant hover:border-primary bg-surface hover:bg-surface-container-low rounded-2xl transition-all cursor-pointer text-center min-h-[280px] shadow-xs"
                   >
                     <input
                       ref={fileInputRef}
@@ -419,43 +421,43 @@ export default function ScanProductPage() {
                         handleFileSelect(file);
                       }}
                     />
-                    <div className="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <div className="w-16 h-16 rounded-2xl bg-primary-container/10 text-primary flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-xs">
                       <span className="material-symbols-outlined text-[32px]">
                         cloud_upload
                       </span>
                     </div>
-                    <h4 className="text-lg font-semibold text-on-surface mb-2 group-hover:text-primary">
-                      Upload Image
+                    <h4 className="text-lg font-bold text-on-surface mb-1.5 group-hover:text-primary transition-colors">
+                      Upload Image File
                     </h4>
-                    <p className="text-sm text-on-surface-variant max-w-[240px]">
-                      Drag & drop or click to browse files (JPG, PNG, WEBP)
+                    <p className="text-xs text-on-surface-variant max-w-[240px] leading-relaxed">
+                      Drag & drop or click to browse image files (JPG, PNG, WEBP up to 10MB)
                     </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleStartCamera}
-                    className="group flex flex-col items-center justify-center p-8 border border-outline-variant hover:border-primary bg-surface hover:bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all text-center min-h-[280px] cursor-pointer"
+                    className="group flex flex-col items-center justify-center p-8 border border-outline-variant hover:border-primary bg-surface hover:bg-surface-container-low rounded-2xl shadow-xs hover:shadow-sm transition-all text-center min-h-[280px] cursor-pointer"
                   >
-                    <div className="w-16 h-16 rounded-full bg-surface-container-high text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary-container flex items-center justify-center mb-4 group-hover:scale-110 transition-all">
+                    <div className="w-16 h-16 rounded-2xl bg-surface-container-high text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary flex items-center justify-center mb-4 group-hover:scale-105 transition-all shadow-xs">
                       <span className="material-symbols-outlined text-[32px]">
                         photo_camera
                       </span>
                     </div>
-                    <h4 className="text-lg font-semibold text-on-surface mb-2 group-hover:text-primary">
+                    <h4 className="text-lg font-bold text-on-surface mb-1.5 group-hover:text-primary transition-colors">
                       Open Camera
                     </h4>
-                    <p className="text-sm text-on-surface-variant max-w-[240px]">
-                      Capture the product label directly using your device camera
+                    <p className="text-xs text-on-surface-variant max-w-[240px] leading-relaxed">
+                      Capture the product packaging label directly using your device camera
                     </p>
                   </button>
                 </div>
               )}
             </div>
 
-            <div className="bg-surface border border-outline-variant rounded-xl p-6 shadow-sm mb-auto">
+            <div className="bg-surface border border-outline-variant rounded-2xl p-6 shadow-xs mb-auto">
               <label
-                className="block text-sm font-medium text-on-surface mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-on-surface mb-2"
                 htmlFor="category"
               >
                 Product Category <span className="text-error">*</span>
@@ -467,29 +469,29 @@ export default function ScanProductPage() {
                     if (errorMessage) setErrorMessage(null);
                   }}
                   value={selectedCategory}
-                  className="block w-full h-10 pl-3 pr-10 text-sm text-on-surface bg-surface border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-primary appearance-none transition-shadow"
+                  className="block w-full h-11 pl-3.5 pr-10 text-sm text-on-surface bg-surface border border-outline-variant rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container appearance-none transition-all shadow-xs font-medium cursor-pointer"
                   id="category"
                 >
-                  <option value="">Select a category...</option>
+                  <option value="">Select a product category...</option>
                   <option value="food">Packaged Food</option>
                   <option value="cosmetics">Cosmetics</option>
                   <option value="electronics">Electronics</option>
                   <option value="medical">Medical Devices</option>
                 </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
-                  <span className="material-symbols-outlined">expand_more</span>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-on-surface-variant">
+                  <span className="material-symbols-outlined text-[20px]">expand_more</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-8 flex justify-end mt-8 border-t border-outline-variant">
+            <div className="pt-6 flex justify-end mt-8 border-t border-outline-variant/60">
               <button
                 type="button"
                 onClick={handleStartInspection}
                 disabled={!isAnalyzeEnabled}
-                className={`flex items-center gap-2 text-sm font-medium py-3 px-6 rounded-lg transition-all ${
+                className={`flex items-center gap-2 text-sm font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-sm ${
                   isAnalyzeEnabled
-                    ? "bg-primary-container text-on-primary hover:opacity-90 shadow-sm cursor-pointer"
+                    ? "bg-primary-container text-on-primary hover:bg-primary cursor-pointer active:scale-[0.99]"
                     : "bg-surface-variant text-on-surface-variant cursor-not-allowed opacity-60"
                 }`}
               >
@@ -514,5 +516,3 @@ export default function ScanProductPage() {
     </div>
   );
 }
-
-

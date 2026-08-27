@@ -34,26 +34,32 @@ export default function EvidencePage() {
   };
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-full w-full bg-background font-sans">
       <SideNavBar active="scan" />
       <div className="flex-1 ml-[240px] flex flex-col h-screen">
         <TopNavBar title={`Evidence — ${productName}`} />
-        <main className="mt-[64px] p-margin_desktop flex-1 overflow-hidden bg-[#F8FAFC]">
-          <div className="max-w-[1440px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-gutter h-full pb-8">
+        <main className="mt-[64px] p-6 lg:p-8 flex-1 overflow-hidden bg-surface-container-lowest">
+          <div className="max-w-[1440px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-6 h-full pb-6">
             <div className="xl:col-span-7 flex flex-col h-full">
-              <div className="bg-white border border-outline-variant rounded-lg flex-1 flex flex-col overflow-hidden shadow-sm">
-                <div className="bg-surface-container-low px-4 py-2 border-b border-outline-variant flex justify-between items-center">
-                  <h3 className="text-xs uppercase tracking-wider text-secondary">Evidence Image</h3>
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-outline">zoom_in</span>
-                    <span className="material-symbols-outlined text-outline">zoom_out</span>
+              <div className="bg-surface border border-outline-variant rounded-2xl flex-1 flex flex-col overflow-hidden shadow-xs">
+                <div className="bg-surface-bright px-5 py-3 border-b border-outline-variant flex justify-between items-center">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-secondary">
+                    Cropped Evidence Image
+                  </h3>
+                  <div className="flex items-center gap-1.5 bg-surface-container px-2 py-1 rounded-xl border border-outline-variant/60">
+                    <button type="button" aria-label="Zoom in" className="p-1 hover:bg-surface-container-high rounded text-on-surface-variant cursor-pointer">
+                      <span className="material-symbols-outlined text-[18px]">zoom_in</span>
+                    </button>
+                    <button type="button" aria-label="Zoom out" className="p-1 hover:bg-surface-container-high rounded text-on-surface-variant cursor-pointer">
+                      <span className="material-symbols-outlined text-[18px]">zoom_out</span>
+                    </button>
                   </div>
                 </div>
-                <div className="flex-1 bg-inverse-surface relative overflow-hidden flex items-center justify-center p-4">
-                  <div className="relative w-full max-w-2xl aspect-[4/3] bg-surface-container-highest flex items-center justify-center">
-                    <span className="text-on-surface-variant text-sm">Product packaging image</span>
+                <div className="flex-1 bg-inverse-surface relative overflow-hidden flex items-center justify-center p-6 shadow-inner">
+                  <div className="relative w-full max-w-2xl aspect-[4/3] bg-surface-container-highest rounded-xl flex items-center justify-center border border-outline-variant/40 overflow-hidden shadow-md">
+                    <span className="text-on-surface-variant text-sm font-medium">Product packaging image</span>
                     <div
-                      className="absolute border-2 border-error bg-error/10"
+                      className="absolute border-2 border-error bg-error/15 rounded-lg shadow-sm"
                       style={{
                         top: region.top,
                         left: region.left,
@@ -61,10 +67,10 @@ export default function EvidencePage() {
                         height: region.height,
                       }}
                     >
-                      <div className="absolute -top-3 -right-3 w-6 h-6 bg-error rounded-full flex items-center justify-center text-on-error shadow-sm ring-2 ring-white">
-                        <span className="material-symbols-outlined text-[14px]">priority_high</span>
+                      <div className="absolute -top-3.5 -right-3.5 w-7 h-7 bg-error rounded-full flex items-center justify-center text-on-error shadow-sm ring-2 ring-surface">
+                        <span className="material-symbols-outlined text-[16px] font-bold">priority_high</span>
                       </div>
-                      <div className="absolute -top-6 left-0 bg-error text-on-error text-[10px] px-1 py-0.5">
+                      <div className="absolute -top-7 left-0 bg-error text-on-error text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs uppercase tracking-wider">
                         {region.label} [{region.confidence}]
                       </div>
                     </div>
@@ -72,44 +78,50 @@ export default function EvidencePage() {
                 </div>
               </div>
             </div>
+
             <div className="xl:col-span-5 flex flex-col h-full">
-              <div className="bg-white border border-outline-variant rounded-lg flex-1 flex flex-col shadow-sm">
-                <div className="bg-surface-container-low px-4 py-2 border-b border-outline-variant">
-                  <h3 className="text-xs uppercase tracking-wider text-secondary">Violation Details</h3>
+              <div className="bg-surface border border-outline-variant rounded-2xl flex-1 flex flex-col shadow-xs overflow-hidden">
+                <div className="bg-surface-bright px-5 py-3 border-b border-outline-variant">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-secondary">
+                    Violation Audit Details
+                  </h3>
                 </div>
-                <div className="p-4 space-y-4 overflow-y-auto">
-                  <div className="border border-error bg-error-container/20 rounded-lg p-4 shadow-sm">
-                    <div className="flex justify-between items-start mb-3">
-                      <h4 className="text-sm font-semibold text-on-surface w-3/4">
+                <div className="p-5 space-y-4 overflow-y-auto flex-1">
+                  <div className="border border-error/30 bg-red-50/40 rounded-2xl p-5 shadow-xs">
+                    <div className="flex justify-between items-start mb-3 gap-2">
+                      <h4 className="text-sm font-bold text-on-surface leading-tight w-3/4">
                         {violation.title}
                       </h4>
-                      <div className="flex gap-1">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-error/10 text-error">
+                      <div className="flex gap-1.5 shrink-0">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-error border border-red-200">
                           {violation.severity}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface-variant">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-surface-container text-on-surface-variant border border-outline-variant/60">
                           {violation.confidence}
                         </span>
                       </div>
                     </div>
-                    <p className="text-[13px] text-on-surface-variant mb-4">
+                    <p className="text-xs text-on-surface-variant leading-relaxed mb-4 font-medium">
                       {violation.description}
                     </p>
-                    <div className="bg-white p-3 rounded border border-outline-variant flex items-center justify-between">
-                      <span className="text-[11px] text-secondary uppercase">Action Required</span>
-                      <span className="text-sm text-on-surface font-semibold flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[14px] text-error">error</span>
+                    <div className="bg-surface p-3.5 rounded-xl border border-outline-variant flex items-center justify-between shadow-xs">
+                      <span className="text-[11px] font-bold text-secondary uppercase tracking-wider">Action Required</span>
+                      <span className="text-xs text-error font-semibold flex items-center gap-1">
+                        <span className="material-symbols-outlined text-[16px]">error</span>
                         {violation.actionRequired}
                       </span>
                     </div>
                   </div>
                 </div>
-                <div className="p-4 border-t border-outline-variant bg-surface-container-lowest flex justify-end gap-3 mt-auto">
+
+                <div className="p-4 border-t border-outline-variant bg-surface flex justify-end gap-3 mt-auto">
                   <button
+                    type="button"
                     onClick={() => router.push("/result")}
-                    className="px-4 py-2 rounded-lg text-sm font-medium bg-primary-container text-on-primary hover:bg-primary transition-colors flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 flex items-center gap-2 shadow-sm cursor-pointer active:scale-[0.99]"
                   >
-                    BACK TO RESULT <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    <span>BACK TO RESULT</span>
+                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
                   </button>
                 </div>
               </div>
@@ -120,3 +132,4 @@ export default function EvidencePage() {
     </div>
   );
 }
+

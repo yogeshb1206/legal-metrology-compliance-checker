@@ -52,23 +52,23 @@ export default function ComplianceResultPage() {
 
   if (hasSession === false) {
     return (
-      <div className="flex h-full w-full">
+      <div className="flex h-full w-full bg-background font-sans">
         <SideNavBar active="scan" />
         <div className="flex-1 ml-[240px] flex flex-col min-h-screen">
           <TopNavBar title="Compliance Result" />
-          <main className="mt-[64px] p-8 bg-background flex flex-col items-center justify-center flex-1">
-            <div className="w-full max-w-[500px] bg-white border border-outline-variant rounded-xl shadow-lg p-gutter text-center">
-              <div className="w-16 h-16 rounded-full bg-error-container text-on-error-container flex items-center justify-center mx-auto mb-4">
-                <span className="material-symbols-outlined text-[32px]">info</span>
+          <main className="mt-[64px] p-6 lg:p-8 bg-surface-container-lowest flex flex-col items-center justify-center flex-1">
+            <div className="w-full max-w-[480px] bg-surface border border-outline-variant rounded-2xl shadow-md p-8 text-center">
+              <div className="w-16 h-16 rounded-2xl bg-error-container/60 text-on-error-container flex items-center justify-center mx-auto mb-4 border border-error/20">
+                <span className="material-symbols-outlined text-[32px] text-error">info</span>
               </div>
-              <h1 className="text-xl font-semibold text-on-surface mb-2">No Active Inspection</h1>
-              <p className="text-sm text-on-surface-variant mb-6">
+              <h1 className="text-xl font-bold text-on-surface mb-2 tracking-tight">No Active Inspection</h1>
+              <p className="text-sm text-on-surface-variant mb-6 leading-relaxed">
                 No compliance result found. Please select or capture a product image on the Scan page to begin an inspection.
               </p>
               <button
                 type="button"
                 onClick={() => router.push("/scan")}
-                className="w-full py-3 px-6 bg-primary-container text-on-primary font-medium text-sm rounded-lg hover:opacity-90 transition-all shadow-sm cursor-pointer"
+                className="w-full py-3 px-6 bg-primary-container text-on-primary font-semibold text-sm rounded-xl hover:bg-primary transition-all shadow-sm cursor-pointer"
               >
                 Go to Scan Product
               </button>
@@ -92,34 +92,37 @@ export default function ComplianceResultPage() {
   const isNonCompliant = overallStatus === "NON-COMPLIANT";
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-full w-full bg-background font-sans">
       <SideNavBar active="scan" />
       <div className="flex-1 ml-[240px] flex flex-col min-h-screen">
         <TopNavBar title={`Compliance Result — ${productName}`} />
-        <main className="mt-[64px] p-8 bg-background flex flex-col items-center">
+        <main className="mt-[64px] p-6 lg:p-8 bg-surface-container-lowest flex flex-col items-center">
           {errorMsg ? (
-            <div className="w-full max-w-[600px] p-4 rounded-xl bg-error-container text-on-error-container border border-error/20 text-center my-8">
+            <div className="w-full max-w-[600px] p-4 rounded-2xl bg-error-container/80 text-on-error-container border border-error/30 text-center my-8 shadow-sm">
               <p className="text-sm font-semibold">{errorMsg}</p>
               <button
                 type="button"
                 onClick={() => router.push("/scan")}
-                className="mt-3 text-xs font-semibold underline cursor-pointer"
+                className="mt-3 text-xs font-semibold text-error hover:underline cursor-pointer"
               >
                 Return to Scan Page
               </button>
             </div>
           ) : (
-            <div className="w-full max-w-3xl space-y-8">
-              <section className="bg-white rounded-xl border border-outline-variant p-8 shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+            <div className="w-full max-w-3xl space-y-6">
+              <section className="bg-surface rounded-2xl border border-outline-variant p-8 shadow-xs flex flex-col items-center text-center relative overflow-hidden">
                 <div
                   className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl -mr-32 -mt-32 ${
-                    isCompliant ? "bg-status-compliant-bg" : "bg-error/5"
+                    isCompliant ? "bg-emerald-500/10" : "bg-error/10"
                   }`}
                 />
-                <h3 className="text-xl font-semibold text-on-surface mb-6">Scan Analysis Complete</h3>
+                <h2 className="text-xl font-bold text-on-surface tracking-tight mb-6">
+                  Legal Compliance Evaluation Complete
+                </h2>
+
                 <div className="relative w-48 h-48 mb-6">
                   <svg
-                    className={`circular-chart ${isCompliant ? "text-status-compliant" : "text-error"}`}
+                    className={`circular-chart ${isCompliant ? "text-emerald-600" : "text-error"}`}
                     viewBox="0 0 36 36"
                   >
                     <path
@@ -134,78 +137,95 @@ export default function ComplianceResultPage() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-3xl font-bold text-on-surface">{matchScore}%</span>
-                    <span className="text-xs text-outline uppercase">Match</span>
+                    <span className="text-3xl font-bold text-on-surface tracking-tight">{matchScore}%</span>
+                    <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">
+                      Match Score
+                    </span>
                   </div>
                 </div>
+
                 <div className="flex flex-col items-center gap-2">
                   <div
-                    className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border ${
+                    className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border shadow-xs ${
                       isCompliant
-                        ? "bg-status-compliant-bg text-status-compliant border-status-compliant/30"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : isNonCompliant
-                        ? "bg-error/10 text-error border-error/20"
-                        : "bg-amber-100 text-amber-800 border-amber-300"
+                        ? "bg-red-50 text-error border-red-200"
+                        : "bg-amber-50 text-amber-800 border-amber-200"
                     }`}
                   >
                     <span
                       className={`w-2.5 h-2.5 rounded-full animate-pulse ${
-                        isCompliant ? "bg-status-compliant" : isNonCompliant ? "bg-error" : "bg-amber-600"
+                        isCompliant ? "bg-emerald-600" : isNonCompliant ? "bg-error" : "bg-amber-600"
                       }`}
                     />
-                    <span className="text-sm font-bold uppercase">{overallStatus}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider">{overallStatus}</span>
                   </div>
-                  <p className="text-sm text-on-surface-variant mt-2 max-w-md">
-                    Category: <span className="font-semibold text-primary">{session?.categoryLabel || session?.category || "General Product"}</span> &bull; {mandatoryFound} of {mandatoryTotal} mandatory declarations found.{" "}
-                    <span className={`font-medium ${isNonCompliant ? "text-error" : "text-on-surface"}`}>
+
+                  <p className="text-xs text-on-surface-variant mt-2 max-w-md font-medium leading-relaxed">
+                    Category: <span className="font-semibold text-primary">{session?.categoryLabel || session?.category || "General Product"}</span> &bull; {mandatoryFound} of {mandatoryTotal} mandatory declarations verified.{" "}
+                    <span className={`font-semibold ${isNonCompliant ? "text-error" : "text-on-surface"}`}>
                       {violationsCount} {violationsCount === 1 ? "violation" : "violations"} detected.
                     </span>
                   </p>
                 </div>
               </section>
 
-              <section className="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
-                <div className="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
-                  <h3 className="text-xs font-bold uppercase">MANDATORY DECLARATIONS</h3>
-                  <span className="text-xs text-on-surface-variant bg-white px-2 py-1 rounded border border-outline-variant">
+              <section className="bg-surface rounded-2xl border border-outline-variant shadow-xs overflow-hidden">
+                <div className="px-6 py-4 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
+                    Mandatory Declarations Audit
+                  </h3>
+                  <span className="text-xs font-semibold text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-lg border border-outline-variant/60">
                     {ruleSet}
                   </span>
                 </div>
-                <div className="divide-y divide-outline-variant">
+
+                <div className="divide-y divide-outline-variant/60">
                   {declarations.map((row) => (
                     <div
                       key={row.name}
-                      className={`grid grid-cols-[auto_1fr_auto] gap-4 px-6 py-4 items-center ${
-                        row.status === "Fail" ? "bg-error/5" : row.status === "Review" ? "bg-amber-50" : "hover:bg-surface-container-lowest"
+                      className={`grid grid-cols-[auto_1fr_auto] gap-4 px-6 py-4 items-center transition-colors ${
+                        row.status === "Fail"
+                          ? "bg-red-50/40"
+                          : row.status === "Review"
+                          ? "bg-amber-50/40"
+                          : "hover:bg-surface-container-lowest"
                       }`}
                     >
                       <span
-                        className={`material-symbols-outlined ${
-                          row.status === "Fail" ? "text-error" : row.status === "Review" ? "text-amber-600" : "text-outline"
+                        className={`material-symbols-outlined text-[22px] ${
+                          row.status === "Fail"
+                            ? "text-error"
+                            : row.status === "Review"
+                            ? "text-amber-700"
+                            : "text-emerald-600"
                         }`}
                       >
                         {row.icon}
                       </span>
                       <div>
-                        <p className="text-sm text-on-surface font-semibold">{row.name}</p>
+                        <p className="text-xs font-bold text-on-surface">{row.name}</p>
                         {row.msg && (
-                          <p className={`text-xs ${row.status === "Fail" ? "text-error" : "text-amber-700"}`}>{row.msg}</p>
+                          <p className={`text-xs mt-0.5 font-medium ${row.status === "Fail" ? "text-error" : "text-amber-800"}`}>
+                            {row.msg}
+                          </p>
                         )}
                       </div>
                       <div className="flex justify-end">
                         <span
-                          className={`px-2 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1 ${
+                          className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1 shadow-xs ${
                             row.status === "Pass"
-                              ? "bg-green-50 text-green-700 border-green-200"
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                               : row.status === "Fail"
                               ? "bg-red-50 text-error border-red-200"
-                              : "bg-amber-100 text-amber-700 border-amber-200"
+                              : "bg-amber-50 text-amber-800 border-amber-200"
                           }`}
                         >
                           <span className="material-symbols-outlined text-[14px]">
                             {row.status === "Pass" ? "check_circle" : row.status === "Fail" ? "cancel" : "warning"}
                           </span>
-                          {row.status}
+                          <span>{row.status}</span>
                         </span>
                       </div>
                     </div>
@@ -213,20 +233,21 @@ export default function ComplianceResultPage() {
                 </div>
               </section>
 
-              <div className="flex justify-end gap-4 pb-12">
+              <div className="flex justify-end gap-3 pb-12 pt-2">
                 <button
                   type="button"
                   onClick={() => router.push("/evidence")}
-                  className="px-6 py-2.5 rounded-lg border border-outline-variant bg-white hover:bg-surface-container-low shadow-sm cursor-pointer"
+                  className="px-5 py-3 rounded-xl border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface font-semibold text-sm transition-all shadow-xs cursor-pointer active:scale-[0.99]"
                 >
                   VIEW EVIDENCE
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push("/report")}
-                  className="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary font-bold hover:bg-primary shadow-sm flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-primary-container text-on-primary font-semibold text-sm hover:bg-primary shadow-sm flex items-center gap-2 cursor-pointer transition-all active:scale-[0.99]"
                 >
-                  <span className="material-symbols-outlined text-[18px]">download</span> GENERATE REPORT
+                  <span className="material-symbols-outlined text-[18px]">download</span>
+                  <span>GENERATE REPORT</span>
                 </button>
               </div>
             </div>
@@ -236,4 +257,5 @@ export default function ComplianceResultPage() {
     </div>
   );
 }
+
 

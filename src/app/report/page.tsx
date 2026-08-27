@@ -20,81 +20,113 @@ export default function ReportPage() {
   const meta = report?.metadata || { id: "#1024", inspector: "J. Rao", date: "20/09/2026" };
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-full w-full bg-background font-sans">
       <SideNavBar active="reports" />
       <div className="flex-1 ml-[240px] flex flex-col h-screen">
         <TopNavBar title="Final Inspection Report" />
-        <main className="mt-[64px] p-margin_desktop overflow-y-auto bg-background flex flex-col items-center">
+        <main className="mt-[64px] p-6 lg:p-8 overflow-y-auto bg-surface-container-lowest flex flex-col items-center flex-1">
           <div className="w-full max-w-4xl space-y-6">
             <div className="text-center space-y-1">
-              <h1 className="text-xl font-semibold text-on-surface">Inspection Report — {productName}</h1>
-              <p className="text-on-surface-variant">Review the finalized assessment findings below.</p>
+              <h2 className="text-2xl font-bold text-on-surface tracking-tight">
+                Inspection Assessment Report — {productName}
+              </h2>
+              <p className="text-xs text-on-surface-variant font-medium">
+                Official regulatory report document generated under LMPC Rules 2011.
+              </p>
             </div>
-            <div className="bg-surface-container border border-outline-variant rounded-lg p-4 flex items-center gap-3">
-              <span className="material-symbols-outlined text-primary-container fill">check_circle</span>
-              <span className="text-sm font-medium">Report generated successfully and finalized in the registry.</span>
+
+            <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3 shadow-xs">
+              <span className="material-symbols-outlined text-emerald-600 text-[22px] fill">
+                check_circle
+              </span>
+              <span className="text-xs font-semibold">
+                Report generated successfully and finalized in the official inspection registry.
+              </span>
             </div>
-            <div className="flex flex-col items-center gap-8 mt-4">
-              <div className="w-full max-w-[600px] aspect-[1/1.414] bg-white border border-outline-variant elevation-2 p-10 flex flex-col relative">
-                <div className="flex justify-between border-b border-surface-variant pb-4 mb-6">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[10px] uppercase tracking-wider text-on-surface-variant">Compliance Report</span>
-                    <span className="text-[10px] text-outline">{refCode}</span>
+
+            <div className="flex flex-col items-center gap-8 mt-2 pb-12">
+              <div className="w-full max-w-[600px] aspect-[1/1.414] bg-surface border border-outline-variant rounded-2xl shadow-md p-8 md:p-10 flex flex-col relative transition-all">
+                <div className="flex justify-between border-b border-outline-variant/60 pb-4 mb-6">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-secondary">
+                      Compliance Inspection Report
+                    </span>
+                    <span className="text-xs font-mono font-semibold text-primary">{refCode}</span>
                   </div>
-                  <div className="h-8 w-8 bg-surface-container rounded flex items-center justify-center border border-surface-variant">
-                    <span className="material-symbols-outlined text-on-surface-variant text-[16px]">assured_workload</span>
+                  <div className="w-9 h-9 bg-primary-container/10 text-primary rounded-xl flex items-center justify-center border border-primary/20">
+                    <span className="material-symbols-outlined text-[18px]">assured_workload</span>
                   </div>
                 </div>
-                <div className="mb-8">
-                  <h2 className="text-2xl font-bold mb-4">{productName}</h2>
-                  <span className="bg-error text-on-error text-[10px] px-3 py-1.5 rounded-full uppercase font-bold">
+
+                <div className="mb-6">
+                  <h3 className="text-xl font-bold text-on-surface tracking-tight mb-3">
+                    {productName}
+                  </h3>
+                  <span className="bg-error text-on-error text-[11px] px-3 py-1 rounded-full uppercase font-bold tracking-wider inline-block shadow-xs">
                     {status}
                   </span>
                 </div>
-                <div className="flex-1 space-y-6">
-                  <div className="space-y-3">
-                    <div className="w-1/3 h-3 bg-surface-variant rounded-full" />
+
+                <div className="flex-1 space-y-5">
+                  <div className="space-y-2.5">
+                    <div className="w-1/3 h-3 bg-surface-container-high rounded-full" />
                     <div className="w-full h-2 bg-surface-container rounded-full" />
                     <div className="w-4/5 h-2 bg-surface-container rounded-full" />
                   </div>
-                  <div className="bg-error-container/20 border border-error-container rounded p-4 space-y-3">
-                    <div className="w-1/2 h-3 bg-error-container rounded-full" />
-                    <div className="space-y-2">
-                      <div className="w-full h-2 bg-on-error-container/10 rounded-full" />
-                      <div className="w-3/4 h-2 bg-on-error-container/10 rounded-full" />
+                  <div className="bg-red-50/60 border border-red-200 rounded-xl p-4 space-y-2.5">
+                    <div className="w-1/2 h-3 bg-error/20 rounded-full" />
+                    <div className="space-y-1.5">
+                      <div className="w-full h-2 bg-error/10 rounded-full" />
+                      <div className="w-3/4 h-2 bg-error/10 rounded-full" />
                     </div>
                   </div>
                 </div>
-                <div className="absolute bottom-10 left-10 right-10 flex justify-between border-t border-surface-variant pt-4">
-                  <div className="w-24 h-2 bg-surface-variant rounded-full" />
-                  <div className="w-8 h-2 bg-surface-variant rounded-full" />
+
+                <div className="absolute bottom-8 left-8 right-8 flex justify-between border-t border-outline-variant/60 pt-4">
+                  <div className="w-28 h-2 bg-surface-container-high rounded-full" />
+                  <div className="w-10 h-2 bg-surface-container-high rounded-full" />
                 </div>
               </div>
-              <div className="flex flex-wrap justify-center gap-4 w-full max-w-[600px]">
-                <button className="bg-primary-container text-on-primary px-6 py-3 rounded-lg text-sm font-medium hover:bg-primary shadow-sm">
-                  VIEW REPORT
+
+              <div className="flex flex-wrap justify-center gap-3 w-full max-w-[600px]">
+                <button
+                  type="button"
+                  className="bg-primary-container text-on-primary px-6 py-3 rounded-xl text-xs font-semibold hover:bg-primary transition-all shadow-sm active:scale-[0.99] cursor-pointer"
+                >
+                  VIEW FULL REPORT
                 </button>
-                <button className="bg-white border border-outline-variant px-6 py-3 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-gray-50">
-                  <span className="material-symbols-outlined">picture_as_pdf</span> PDF
+                <button
+                  type="button"
+                  className="bg-surface border border-outline-variant text-on-surface px-5 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 hover:bg-surface-container-low transition-all shadow-xs cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                  <span>DOWNLOAD PDF</span>
                 </button>
-                <button className="bg-white border border-outline-variant px-6 py-3 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-gray-50">
-                  <span className="material-symbols-outlined">description</span> EDITABLE
+                <button
+                  type="button"
+                  className="bg-surface border border-outline-variant text-on-surface px-5 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 hover:bg-surface-container-low transition-all shadow-xs cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[18px]">description</span>
+                  <span>EDITABLE COPY</span>
                 </button>
               </div>
-              <div className="w-full max-w-[600px] bg-white border border-outline-variant rounded-xl p-6 shadow-sm">
-                <h3 className="text-xs uppercase tracking-wider text-on-surface-variant mb-4 border-b pb-2">Metadata</h3>
-                <div className="grid grid-cols-2 gap-4">
+
+              <div className="w-full max-w-[600px] bg-surface border border-outline-variant rounded-2xl p-6 shadow-xs">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-secondary mb-4 border-b border-outline-variant/60 pb-2">
+                  Document Metadata
+                </h3>
+                <div className="grid grid-cols-3 gap-4 text-xs">
                   <div>
-                    <p className="text-[10px] text-on-surface-variant">ID</p>
-                    <p className="font-medium">{meta.id}</p>
+                    <p className="text-[10px] uppercase font-bold text-on-surface-variant">Inspection ID</p>
+                    <p className="font-semibold font-mono text-on-surface mt-0.5">{meta.id}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-on-surface-variant">Inspector</p>
-                    <p className="font-medium">{meta.inspector}</p>
+                    <p className="text-[10px] uppercase font-bold text-on-surface-variant">Inspector</p>
+                    <p className="font-semibold text-on-surface mt-0.5">{meta.inspector}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-on-surface-variant">Date</p>
-                    <p className="font-medium">{meta.date}</p>
+                    <p className="text-[10px] uppercase font-bold text-on-surface-variant">Filing Date</p>
+                    <p className="font-semibold text-on-surface mt-0.5">{meta.date}</p>
                   </div>
                 </div>
               </div>
@@ -105,3 +137,4 @@ export default function ReportPage() {
     </div>
   );
 }
+
