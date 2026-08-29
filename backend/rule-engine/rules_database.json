@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 6 (mandatory declarations) & Rule 7 (font size)",
+    "version": "1.0",
+    "note": "Font height threshold uses the amended rule (post-2017 notification): min 1mm normal print, min 2mm when blown/formed/molded/embossed/perforated."
+  },
+  "rules": [
+    {
+      "rule_id": "RULE-001",
+      "requirement": "Name and address of the manufacturer/packer/importer must be declared",
+      "legal_basis": "Rule 6(1)(a)",
+      "applicable_categories": ["ALL"],
+      "required_field": "manufacturer",
+      "validation_method": "presence_and_readability",
+      "severity": "HIGH",
+      "evidence_required": true
+    },
+    {
+      "rule_id": "RULE-002",
+      "requirement": "Common or generic name of the commodity must be declared",
+      "legal_basis": "Rule 6(1)(b)",
+      "applicable_categories": ["ALL"],
+      "required_field": "product_name",
+      "validation_method": "presence_and_readability",
+      "severity": "HIGH",
+      "evidence_required": true
+    },
+    {
+      "rule_id": "RULE-003",
+      "requirement": "Net quantity must be declared in standard units of weight, measure, or number",
+      "legal_basis": "Rule 6(1)(e)",
+      "applicable_categories": ["ALL"],
+      "required_field": "net_quantity",
+      "validation_method": "presence_format_and_readability",
+      "severity": "HIGH",
+      "evidence_required": true,
+      "format_check": "must_contain_standard_unit (g, kg, ml, l, N (number))"
+    },
+    {
+      "rule_id": "RULE-004",
+      "requirement": "Retail Sale Price (MRP) must be declared, inclusive of all taxes",
+      "legal_basis": "Rule 6(1)(e) / Rule 18",
+      "applicable_categories": ["ALL"],
+      "required_field": "mrp",
+      "validation_method": "presence_format_and_readability",
+      "severity": "HIGH",
+      "evidence_required": true,
+      "format_check": "must_contain_currency_symbol_and_inclusive_of_taxes_phrase"
+    },
+    {
+      "rule_id": "RULE-005",
+      "requirement": "Month and year of manufacture/packing/import must be declared",
+      "legal_basis": "Rule 6(1)(f)",
+      "applicable_categories": ["ALL"],
+      "required_field": "packing_date",
+      "validation_method": "presence_format_and_readability",
+      "severity": "MEDIUM",
+      "evidence_required": true,
+      "format_check": "must_be_valid_month_year"
+    },
+    {
+      "rule_id": "RULE-006",
+      "requirement": "Consumer care details (name, address, phone/email) must be declared",
+      "legal_basis": "Rule 6(1)(f)",
+      "applicable_categories": ["ALL"],
+      "required_field": "consumer_care",
+      "validation_method": "presence_and_readability",
+      "severity": "MEDIUM",
+      "evidence_required": true
+    },
+    {
+      "rule_id": "RULE-007",
+      "requirement": "Country of origin must be declared",
+      "legal_basis": "Rule 6(1)(c) / 6(8)",
+      "applicable_categories": ["IMPORTED"],
+      "required_field": "country_of_origin",
+      "validation_method": "presence_and_readability",
+      "severity": "HIGH",
+      "evidence_required": true
+    },
+    {
+      "rule_id": "RULE-008",
+      "requirement": "Unit sale price (price per standard unit, e.g. Rs/kg or Rs/litre) must be declared where applicable",
+      "legal_basis": "Rule 6(1)(e) proviso",
+      "applicable_categories": ["WEIGHT_VOLUME_BASED"],
+      "required_field": "unit_sale_price",
+      "validation_method": "presence_and_readability",
+      "severity": "MEDIUM",
+      "evidence_required": true
+    },
+    {
+      "rule_id": "RULE-009",
+      "requirement": "Minimum font/letter height for declarations: 1mm (normal print) or 2mm (blown/molded/embossed/perforated); letter width not less than 1/3 of height",
+      "legal_basis": "Rule 7(1)-(3)",
+      "applicable_categories": ["ALL"],
+      "required_field": "font_analysis",
+      "validation_method": "cv_measurement",
+      "severity": "MEDIUM",
+      "evidence_required": true,
+      "source": "member_3"
+    },
+    {
+      "rule_id": "RULE-010",
+      "requirement": "Mandatory declarations must appear on the Principal Display Panel (PDP) and be clearly legible / not obscured, damaged or cropped",
+      "legal_basis": "Rule 7(4)",
+      "applicable_categories": ["ALL"],
+      "required_field": "placement_and_readability",
+      "validation_method": "cv_measurement",
+      "severity": "MEDIUM",
+      "evidence_required": true,
+      "source": "member_3"
+    }
+  ],
+  "category_field_map": {
+    "FOOD": ["RULE-001","RULE-002","RULE-003","RULE-004","RULE-005","RULE-006","RULE-008","RULE-009","RULE-010"],
+    "COSMETICS": ["RULE-001","RULE-002","RULE-003","RULE-004","RULE-005","RULE-006","RULE-009","RULE-010"],
+    "ELECTRONICS": ["RULE-001","RULE-002","RULE-003","RULE-004","RULE-006","RULE-009","RULE-010"],
+    "IMPORTED_GENERIC": ["RULE-001","RULE-002","RULE-003","RULE-004","RULE-005","RULE-006","RULE-007","RULE-009","RULE-010"],
+    "DEFAULT": ["RULE-001","RULE-002","RULE-003","RULE-004","RULE-005","RULE-006","RULE-009","RULE-010"]
+  }
+}
