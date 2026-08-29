@@ -1,0 +1,29 @@
+{
+    "product_details": {
+        "product_name": "BISCUITS",
+        "brand": "BRITANNIA",
+        "manufacturer": null,
+        "packer": null,
+        "importer": null,
+        "marketer": "BRITANNIA INDUSTRIES LTD.",
+        "address": "5/1 A HUNGERFORD STREET, KOLKATA-700017, WEST BENGAL (A WADIA Enterprise)",
+        "net_quantity": "39 g",
+        "mrp": "₹ 10.00",
+        "manufacturing_date": "12/10/23",
+        "expiry_date": "11/03/24",
+        "batch_number": "A102395",
+        "consumer_care": null,
+        "fssai_license": null,
+        "ingredients": null,
+        "country_of_origin": null,
+        "storage_instructions": "STORE IN A COOL, HYGIENIC AND DRY PLACE. TRANSFER CONTENTS TO A CLEAN AIRTIGHT CONTAINER ONCE OPENED. THE CHANGE IN TEMPERATURE AND HUMIDITY MAY CAUSE A WHITISH LAYER ON PRODUCT, WITHOUT AFFECTING ITS FITNESS FOR CONSUMPTION.",
+        "veg_nonveg": "veg",
+        "barcode": null,
+        "other_visible_information": "Unit Price: Rs. 0.26 per g"
+    },
+    "ocr_quality": {
+        "total_regions": 42,
+        "average_confidence": 0.2134,
+        "low_confidence_regions": 34
+    }
+}
