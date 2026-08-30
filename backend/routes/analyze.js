@@ -8,8 +8,8 @@ const { createInspection } = require("../utils/inspectionService");
 const router = express.Router();
 
 // Member 2 AI pipeline
-const PYTHON_SCRIPT = "C:\\SIH 2026\\member 2\\ai_pipeline.py";
-const PYTHON_DIR = "C:\\SIH 2026\\member 2";
+const PYTHON_SCRIPT = path.join(__dirname, "..", "ai-pipeline", "ai_pipeline.py");
+const PYTHON_DIR = path.join(__dirname, "..", "ai-pipeline");
 
 // POST /api/analyze
 router.post("/", async (req, res) => {
@@ -282,4 +282,7 @@ router.post("/", async (req, res) => {
 });
 
 module.exports = router;
+
+
+
 
