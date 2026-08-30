@@ -18,3 +18,5 @@ dist/
 
 # Logs
 *.log
+backend/ai-pipeline/*.jpg
+backend/ai-pipeline/*.png
